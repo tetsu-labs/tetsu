@@ -14,6 +14,8 @@
 | 第4章 勇者暗殺依頼 | [原文](original/04/) | 20 |
 | 第5章 魔王バラモス暗殺計画（連載中） | [原文](original/05/) | 18 |
 | 第6章 魔王バラモス討伐 | [本文](original/06/) | 12 |
+| 第7章 アレフガルド潜入作戦 | [本文](original/07/) | 12 |
+| 第8章 神を狙う狙撃手 | [本文](original/08/) | 24 |
 
 ### 第2章
 - [第1〜3節](original/02/sections-01-03.md)
@@ -61,3 +63,11 @@
 - [第1〜4節](original/06/sections-01-04.md)
 - [第5〜8節](original/06/sections-05-08.md)
 - [第9〜12節・完結](original/06/sections-09-12.md)
+
+### 第8章　神を狙う狙撃手（全24節）
+- [第1〜5節](original/08/sections-01-05.md)
+- [第6〜10節](original/08/sections-06-10.md)
+- [第11〜14節](original/08/sections-11-14.md)
+- [第15〜18節](original/08/sections-15-18.md)
+- [第19〜22節](original/08/sections-19-22.md)
+- [第23〜24節・完結](original/08/sections-23-24.md)
