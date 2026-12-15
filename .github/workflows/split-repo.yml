@@ -1,0 +1,51 @@
+name: Split folder into repository
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Source folder
+        required: true
+        default: novels
+        type: string
+      destination:
+        description: Destination owner/repository
+        required: true
+        default: tetsu-labs/novels
+        type: string
+      source_branch:
+        description: Source branch
+        required: true
+        default: master
+        type: string
+      dry_run:
+        description: Verify only (no remote writes)
+        default: true
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: repo-split-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Split and verify
+        env:
+          GH_TOKEN: ${{ secrets.REPO_SPLIT_TOKEN }}
+          FOLDER: ${{ inputs.folder }}
+          DEST: ${{ inputs.destination }}
+          BRANCH: ${{ inputs.source_branch }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [[ "$DRY_RUN" != true ]]; then
+            test -n "$GH_TOKEN" || { echo 'Configure REPO_SPLIT_TOKEN first'; exit 1; }
+          fi
+          git config user.name repo-splitter
+          git config user.email repo-splitter@users.noreply.github.com
+          bash split-repo.sh "$FOLDER" "$DEST" "$BRANCH"
